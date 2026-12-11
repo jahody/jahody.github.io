@@ -11,8 +11,10 @@ const { project } = Astro.props;
 ---
 
 <Base title={`${project.title} — Adam Zlamal`} description={project.tagline}>
-  <a class="back mono" href="/#projects">← Projects</a>
-  <div class="meta mono">{project.category}</div>
+  <a class="back mono" href={`/#${project.kind}`}>← Projects</a>
+  <div class={`meta mono ${project.kind}`}>
+    <i class="mark" aria-hidden="true" />{project.kind === 'research' ? 'Research' : 'Side project'} · {project.category}
+  </div>
   <Figure
     slug={project.slug}
     stats={project.stats}
@@ -63,7 +65,10 @@ const { project } = Astro.props;
 <style>
   .back { display: inline-block; margin-bottom: 28px; text-decoration: none; }
   .back:hover { color: var(--fg); }
-  .meta { margin-bottom: 12px; font-size: 0.66rem; }
+  .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 0.66rem; }
+  .mark { display: inline-block; width: 7px; height: 7px; border: 1.3px solid var(--fg); box-sizing: border-box; }
+  .research .mark { background: var(--fg); }
+  .side .mark { border-radius: 50%; }
   h1 { margin-top: 36px; }
   /* The figure spans the full column; running text keeps a readable measure. */
   .text, .bullets { max-width: 72ch; }

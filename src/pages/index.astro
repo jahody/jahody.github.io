@@ -1,32 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
-import { projects } from '../data/projects';
+import { projects, kinds } from '../data/projects';
 ---
 
 <Base title="Adam Zlamal — Projects">
-  <section id="projects">
-    <ul class="grid">
-      {
-        projects.map((p) => (
-          <li>
-            <a class="card" href={`/projects/${p.slug}/`}>
-              <div class="meta mono">{p.category}</div>
-              <Figure slug={p.slug} stats={p.stats} badge={p.status === 'live' ? 'live' : p.paper ? 'paper' : undefined} />
-              <h3>{p.title}</h3>
-              <div class="foot">
-                <p>{p.tagline}</p>
-                <span class="arrow" aria-hidden="true">↗</span>
-              </div>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <div id="projects">
+    {
+      kinds.map((k) => {
+        const list = projects.filter((p) => p.kind === k.kind);
+        return (
+          <section class={`group ${k.kind}`} id={k.kind}>
+            <header class="head">
+              <h2><i class="mark" aria-hidden="true" />{k.title}</h2>
+              <p>{k.blurb}</p>
+              <span class="mono count">{String(list.length).padStart(2, '0')}</span>
+            </header>
+            <ul class="grid">
+              {list.map((p) => (
+                <li>
+                  <a class="card" href={`/projects/${p.slug}/`}>
+                    <div class="meta mono"><i class="mark" aria-hidden="true" />{p.category}</div>
+                    <Figure slug={p.slug} stats={p.stats} badge={p.status === 'live' ? 'live' : p.paper ? 'paper' : undefined} />
+                    <h3>{p.title}</h3>
+                    <div class="foot">
+                      <p>{p.tagline}</p>
+                      <span class="arrow" aria-hidden="true">↗</span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+  </div>
 </Base>
 
 <style>
+  /* Research and side projects as two groups: a filled square marks research, a hollow circle side projects. */
+  .group + .group { margin-top: 64px; }
+  .head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+  .head h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; }
+  .head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .head .count { margin-left: auto; }
+  .mark { display: inline-block; flex: none; width: 8px; height: 8px; border: 1.5px solid var(--fg); box-sizing: border-box; }
+  .research .mark { background: var(--fg); }
+  .side .mark { border-radius: 50%; }
+  .meta { display: flex; align-items: center; gap: 8px; }
+  .meta .mark { width: 6px; height: 6px; border-width: 1.2px; }
+  .side .meta .mark { border-color: var(--muted); }
+  .research .meta .mark { background: var(--muted); border-color: var(--muted); }
   /* Outer frame on the grid, inner lines as cell shadows, so a short last row leaves a clean empty cell. */
   .grid {
     list-style: none;
@@ -61,5 +86,7 @@ import { projects } from '../data/projects';
   @media (max-width: 600px) {
     .grid { grid-template-columns: 1fr; }
     .card { padding: 16px 16px 22px; }
+    .head { flex-wrap: wrap; gap: 4px 16px; }
+    .head p { order: 3; flex-basis: 100%; }
   }
 </style>

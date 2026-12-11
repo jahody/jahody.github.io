@@ -2,6 +2,8 @@ export interface Project {
   slug: string;
   title: string;
   tagline: string;
+  /** 'research' = PhD work, 'side' = free-time project; the home page groups cards by it. */
+  kind: 'research' | 'side';
   /** Short label shown above the project's figure, e.g. 'LLM routing'. */
   category: string;
   /** Two micro-labels printed in the figure frame's bottom corners. */
@@ -16,10 +18,16 @@ export interface Project {
   highlights: string[];
 }
 
+export const kinds = [
+  { kind: 'research', title: 'Research', blurb: 'LLM methods, benchmarks and tools from my PhD work.' },
+  { kind: 'side', title: 'Side projects', blurb: 'Small apps I build in my free time.' },
+] as const;
+
 export const projects: Project[] = [
   {
     slug: 'llm-clustering-benchmark',
     title: 'LLM Clustering Benchmark',
+    kind: 'research',
     tagline: 'Do LLM clustering methods beat classical baselines?',
     category: 'Benchmark',
     stats: ['CELLS 45', 'SIG. WINS 1'],
@@ -42,6 +50,7 @@ export const projects: Project[] = [
   {
     slug: 'cyclesync',
     title: 'CycleSync',
+    kind: 'side',
     tagline: 'Menstrual cycle phases as daily icons in Google Calendar.',
     category: 'Calendar app',
     stats: ['CYCLE 28 D', 'EVENTS 28'],
@@ -61,6 +70,7 @@ export const projects: Project[] = [
   {
     slug: 'surveymaster',
     title: 'SurveyMaster',
+    kind: 'research',
     tagline: 'Classifying papers by multi-LLM consensus voting.',
     category: 'Classification',
     stats: ['STAGES 5', 'METRICS 8'],
@@ -80,6 +90,7 @@ export const projects: Project[] = [
   {
     slug: 'agentswarm',
     title: 'agentSwarm',
+    kind: 'research',
     tagline: 'Free-tier LLMs, routed by tier and remaining quota.',
     category: 'LLM routing',
     stats: ['PROVIDERS 7', 'MODELS 30+'],
@@ -99,6 +110,7 @@ export const projects: Project[] = [
   {
     slug: 'speedcam',
     title: 'SpeedCam',
+    kind: 'side',
     tagline: 'Car speed from a phone camera, in the browser.',
     category: 'Computer vision',
     stats: ['COCO-SSD', 'ON-DEVICE'],
@@ -118,6 +130,7 @@ export const projects: Project[] = [
   {
     slug: 'qaiz',
     title: 'Qaiz',
+    kind: 'side',
     tagline: 'Bite-sized AI lessons, played like a game.',
     category: 'Learning PWA',
     stats: ['TRACKS 5', 'LESSONS 13'],

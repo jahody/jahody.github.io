@@ -38,7 +38,7 @@ import { projects, kinds } from '../data/projects';
 </Base>
 
 <style>
-  /* Research and side projects as two groups: a filled square marks research, a hollow circle side projects.
+  /* Research and side projects as two groups: a filled square marks research, a white (hollow) square side projects.
      Side projects are also greyed: a grey heading and a pale grey background behind their cards. */
   .group + .group { margin-top: 64px; }
   .head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
@@ -46,7 +46,7 @@ import { projects, kinds } from '../data/projects';
   .head .count { margin-left: auto; }
   .mark { display: inline-block; flex: none; width: 8px; height: 8px; border: 1.5px solid var(--fg); box-sizing: border-box; }
   .research .mark { background: var(--fg); }
-  .side .mark { border-radius: 50%; }
+  .side .mark { background: var(--bg); }
   .side .head h2, .side .head .count { color: var(--faint); }
   .side .head .mark { border-color: var(--faint); }
   .meta { display: flex; align-items: center; gap: 8px; }

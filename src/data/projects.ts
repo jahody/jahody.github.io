@@ -19,8 +19,8 @@ export interface Project {
 }
 
 export const kinds = [
-  { kind: 'research', title: 'Research', blurb: 'LLM methods, benchmarks and tools from my PhD work.' },
-  { kind: 'side', title: 'Side projects', blurb: 'Small apps I build in my free time.' },
+  { kind: 'research', title: 'Research' },
+  { kind: 'side', title: 'Side projects' },
 ] as const;
 
 export const projects: Project[] = [

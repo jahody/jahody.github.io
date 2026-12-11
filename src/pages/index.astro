@@ -13,7 +13,6 @@ import { projects, kinds } from '../data/projects';
           <section class={`group ${k.kind}`} id={k.kind}>
             <header class="head">
               <h2><i class="mark" aria-hidden="true" />{k.title}</h2>
-              <p>{k.blurb}</p>
               <span class="mono count">{String(list.length).padStart(2, '0')}</span>
             </header>
             <ul class="grid">
@@ -43,7 +42,6 @@ import { projects, kinds } from '../data/projects';
   .group + .group { margin-top: 64px; }
   .head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
   .head h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; }
-  .head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
   .head .count { margin-left: auto; }
   .mark { display: inline-block; flex: none; width: 8px; height: 8px; border: 1.5px solid var(--fg); box-sizing: border-box; }
   .research .mark { background: var(--fg); }
@@ -86,7 +84,5 @@ import { projects, kinds } from '../data/projects';
   @media (max-width: 600px) {
     .grid { grid-template-columns: 1fr; }
     .card { padding: 16px 16px 22px; }
-    .head { flex-wrap: wrap; gap: 4px 16px; }
-    .head p { order: 3; flex-basis: 100%; }
   }
 </style>

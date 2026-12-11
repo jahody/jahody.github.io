@@ -38,7 +38,8 @@ import { projects, kinds } from '../data/projects';
 </Base>
 
 <style>
-  /* Research and side projects as two groups: a filled square marks research, a hollow circle side projects. */
+  /* Research and side projects as two groups: a filled square marks research, a hollow circle side projects.
+     Side projects are also greyed: a grey heading and a pale grey background behind their cards. */
   .group + .group { margin-top: 64px; }
   .head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
   .head h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; }
@@ -46,6 +47,8 @@ import { projects, kinds } from '../data/projects';
   .mark { display: inline-block; flex: none; width: 8px; height: 8px; border: 1.5px solid var(--fg); box-sizing: border-box; }
   .research .mark { background: var(--fg); }
   .side .mark { border-radius: 50%; }
+  .side .head h2, .side .head .count { color: var(--faint); }
+  .side .head .mark { border-color: var(--faint); }
   .meta { display: flex; align-items: center; gap: 8px; }
   .meta .mark { width: 6px; height: 6px; border-width: 1.2px; }
   .side .meta .mark { border-color: var(--muted); }
@@ -71,6 +74,8 @@ import { projects, kinds } from '../data/projects';
     transition: background 0.2s;
   }
   .card:hover { background: var(--soft); }
+  .side .grid, .side :global(.frame) { background: var(--soft); }
+  .side .card:hover { background: #efeff1; }
   .meta { margin-bottom: 14px; font-size: 0.66rem; }
   h3 { font-size: 1.22rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; margin: 22px 0 8px; }
   .foot { flex: 1; display: flex; justify-content: space-between; gap: 20px; }

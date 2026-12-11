@@ -85,6 +85,19 @@ const cells = methods.flatMap((_, m) =>
 // over time that becomes the speed readout.
 const trail = [48, 74, 100, 126].map((x, i) => ({ x, r: r2(1.6 + i * 0.55), i }));
 
+// Qaiz: a winding learning path of 13 lessons in 5 tracks (3·2·3·3·2). Done lessons are filled, the
+// current one pulses, locked ones are hollow, and each track opens with a square; a row of hearts above, one spent.
+const TRACK_START = [0, 3, 5, 8, 11];
+const lessons = Array.from({ length: 13 }, (_, i) => ({
+  x: 24 + i * 16,
+  y: r2(104 + 36 * Math.sin(i * 0.85 - 0.6)),
+  i,
+  first: TRACK_START.includes(i),
+}));
+const CURRENT = 6;
+const pathSegs = lessons.slice(1).map((p, k) => ({ a: lessons[k], b: p, done: p.i <= CURRENT }));
+const heart = (x: number, y: number) => `M${x} ${y + 3.4} l-3.4 -3.4 a1.9 1.9 0 0 1 3.4 -2.4 a1.9 1.9 0 0 1 3.4 2.4 z`;
+
 // Fallback: a contribution-style grid, denser toward recent weeks.
 const contrib = Array.from({ length: 7 * 24 }, (_, i) => {
   const col = Math.floor(i / 7);
@@ -225,7 +238,31 @@ const contrib = Array.from({ length: 7 * 24 }, (_, i) => {
     }
 
     {
-      !['cyclesync', 'surveymaster', 'agentswarm', 'llm-clustering-benchmark', 'speedcam'].includes(slug) && (
+      slug === 'qaiz' && (
+        <g>
+          {[0, 1, 2, 3, 4].map((k) => <path class={k < 4 ? 'f' : 'h'} d={heart(22 + k * 11, 28)} />)}
+          <text class="t muted" x="218" y="34" font-size="7" text-anchor="end">XP 120</text>
+          {pathSegs.map((s) => (
+            <line class={s.done ? 's' : 's faint'} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke-dasharray={s.done ? undefined : '1 2.5'} />
+          ))}
+          {lessons.map((p) =>
+            p.i < CURRENT ? (
+              p.first ? <rect class="f" x={p.x - 4.2} y={p.y - 4.2} width="8.4" height="8.4" /> : <circle class="f" cx={p.x} cy={p.y} r="4.2" />
+            ) : p.i === CURRENT ? (
+              <>
+                <circle class="s pulse" cx={p.x} cy={p.y} r="9" />
+                <circle class="f" cx={p.x} cy={p.y} r="5.2" />
+              </>
+            ) : (
+              p.first ? <rect class="h" x={p.x - 3.4} y={p.y - 3.4} width="6.8" height="6.8" /> : <circle class="h" cx={p.x} cy={p.y} r="3.4" />
+            ),
+          )}
+        </g>
+      )
+    }
+
+    {
+      !['cyclesync', 'surveymaster', 'agentswarm', 'llm-clustering-benchmark', 'speedcam', 'qaiz'].includes(slug) && (
         <g>
           {contrib.map((c) => (
             <rect class={`lv${c.level}`} x={c.x} y={c.y} width="6" height="6" />

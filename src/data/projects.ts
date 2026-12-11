@@ -115,4 +115,23 @@ export const projects: Project[] = [
       'Field of view self-tunes from passing cars.',
     ],
   },
+  {
+    slug: 'qaiz',
+    title: 'Qaiz',
+    tagline: 'Bite-sized AI lessons, played like a game.',
+    category: 'Learning PWA',
+    stats: ['TRACKS 5', 'LESSONS 13'],
+    tags: ['React', 'TypeScript', 'PWA', 'Firebase'],
+    status: 'live',
+    demo: 'https://jahody.github.io/qaiz/',
+    repo: 'https://github.com/jahody/qaiz',
+    summary: [
+      'Five tracks lead from probability and statistics through embeddings, neural networks and LLMs to agents and RAG. Lessons teach by doing, with interactive simulators, sliders, spot-the-flaw puzzles and trade-off choices instead of code.',
+    ],
+    highlights: [
+      'XP, daily streaks and hearts; missed questions come back for a second try.',
+      'Works offline once installed to a phone home screen.',
+      'Optional Google sign-in syncs progress across devices.',
+    ],
+  },
 ];

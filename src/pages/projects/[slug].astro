@@ -52,9 +52,9 @@ const { project } = Astro.props;
   {
     project.slug === 'cyclesync' && (
       <p class="note">
-        Sign-in uses Google OAuth and is unverified, so Google shows a warning screen. Only your own
-        calendar is touched, and nothing is sent to me. See the{' '}
-        <a href="/apps/cycle/privacy.html">privacy notes</a>.
+        Google shows an “unverified app” warning on first sign-in, because Google hasn't reviewed this
+        free personal project. Only its own calendar is touched, and nothing is sent to me. See the{' '}
+        <a href="https://jahody.github.io/cycle/?about">app page</a> for both.
       </p>
     )
   }

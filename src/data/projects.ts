@@ -146,5 +146,22 @@ export const projects: Project[] = [
       'Works offline once installed to a phone home screen.',
       'Optional Google sign-in syncs progress across devices.',
     ],
+  },  {
+    slug: 'bpm2',
+    title: 'YouTube Music BPM',
+    kind: 'side',
+    tagline: 'Tempo and key of every song in YouTube Music.',
+    category: 'Chrome extension',
+    stats: ['BPM', 'CAMELOT KEY'],
+    tags: ['JavaScript', 'Chrome extension', 'Web Audio API'],
+    status: 'showcase',
+    summary: [
+      'A Chrome extension that adds a small panel to the YouTube Music player with the current song\'s tempo and key, and a BPM and key badge next to every track in playlists and the queue. Values come from songbpm.com; when a song isn\'t listed there, a beat detector running on the audio itself estimates the tempo live.',
+    ],
+    highlights: [
+      'Keys in Camelot notation, colour-coded around the wheel.',
+      'Tracks that mix harmonically with the playing song light up, for DJ-style playlists.',
+      'Beat detection runs in an AudioWorklet, so it keeps time in a background tab.',
+    ],
   },
 ];

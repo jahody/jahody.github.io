@@ -32,6 +32,20 @@ const cycleTicks = [0, 7, 14, 21].map((d) => ({
 }));
 const calendar = Array.from({ length: 28 }, (_, i) => ({ x: 96.5 + (i % 7) * 7, y: CY - 13 + Math.floor(i / 7) * 7, row: Math.floor(i / 7) }));
 
+// YouTube Music BPM: the energy envelope with its beats picked out, above a playlist whose rows
+// carry BPM and Camelot key; rows that mix harmonically into the playing song are filled.
+const energy = Array.from({ length: 48 }, (_, i) => {
+  const beat = i % 6 === 1;
+  const h = beat ? 26 + rand(i) * 8 : 4 + rand(i + 50) * (i % 6 === 2 ? 12 : 7);
+  return { x: r2(20 + i * 4.25), h: r2(h), beat, i };
+});
+const tracks = [
+  { bpm: 124, key: '8A', harmonic: true },
+  { bpm: 128, key: '9A', harmonic: true },
+  { bpm: 98, key: '3B', harmonic: false },
+  { bpm: 122, key: '8B', harmonic: true },
+].map((t, i) => ({ ...t, y: 128 + i * 11, w: 60 + rand(i + 9) * 50 }));
+
 // SurveyMaster: taxonomy tree; dot stacks are papers per leaf, with one dead and one overloaded leaf.
 const l1 = [52, 120, 188];
 const leaves = l1.flatMap((x) => [x - 22, x, x + 22]);
@@ -262,7 +276,28 @@ const contrib = Array.from({ length: 7 * 24 }, (_, i) => {
     }
 
     {
-      !['cyclesync', 'surveymaster', 'agentswarm', 'llm-clustering-benchmark', 'speedcam', 'qaiz'].includes(slug) && (
+      slug === 'bpm2' && (
+        <g>
+          <text class="t" x="18" y="40" font-size="28" font-weight="500">124</text>
+          <text class="t muted" x="19" y="51" font-size="7">BPM · 8A</text>
+          <circle class="s pulse" cx="208" cy="32" r="9" />
+          <circle class="f" cx="208" cy="32" r="4.5" />
+          {energy.map((b) => (
+            <line class={b.beat ? 's' : 's faint'} x1={b.x} y1={r2(96 - b.h / 2)} x2={b.x} y2={r2(96 + b.h / 2)} stroke-width={b.beat ? 1.6 : 1} />
+          ))}
+          {tracks.map((t) => (
+            <g>
+              {t.harmonic ? <rect class="f" x="18" y={t.y - 3} width="6" height="6" /> : <rect class="h" x="18.5" y={t.y - 2.5} width="5" height="5" />}
+              <line class="s faint" x1="32" y1={t.y} x2={r2(32 + t.w)} y2={t.y} />
+              <text class={t.harmonic ? 't' : 't muted'} x="222" y={t.y + 2.5} font-size="7" text-anchor="end">{t.bpm} {t.key}</text>
+            </g>
+          ))}
+        </g>
+      )
+    }
+
+    {
+      !['cyclesync', 'surveymaster', 'agentswarm', 'llm-clustering-benchmark', 'speedcam', 'qaiz', 'bpm2'].includes(slug) && (
         <g>
           {contrib.map((c) => (
             <rect class={`lv${c.level}`} x={c.x} y={c.y} width="6" height="6" />

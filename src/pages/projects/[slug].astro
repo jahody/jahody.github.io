@@ -36,9 +36,10 @@ const { project } = Astro.props;
   }
 
   {
-    (project.demo || project.repo) && (
+    (project.demo || project.repo || project.download) && (
       <div class="actions">
         {project.demo && <a class="btn primary" href={project.demo}>Open the app</a>}
+        {project.download && <a class="btn primary" href={project.download.url}>{project.download.label}</a>}
         {project.repo && <a class="btn" href={project.repo}>View on GitHub</a>}
       </div>
     )

@@ -46,6 +46,15 @@ const tracks = [
   { bpm: 122, key: '8B', harmonic: true },
 ].map((t, i) => ({ ...t, y: 128 + i * 11, w: 60 + rand(i + 9) * 50 }));
 
+// BPM Player: a playlist sorted slow to fast, each bar as long as the tempo; one song is being
+// dragged to a new place, marked by the line it will land on.
+const sortedSongs = [98, 108, 118, 122, 124, 126, 128, 140].map((bpm, i) => ({
+  bpm,
+  y: 44 + i * 13,
+  w: r2((bpm - 84) * 1.85),
+  dragged: i === 6,
+}));
+
 // voxeno: speech goes from the laptop to the GPU and comes back as speech; the server sleeps
 // (dashed) until a voice turn wakes it, and falls asleep again after 15 idle minutes.
 const voiceIn = Array.from({ length: 13 }, (_, i) => ({ x: r2(22 + i * 4), h: r2(3 + Math.abs(Math.sin(i * 0.9)) * 14 + rand(i + 3) * 4) }));
@@ -303,6 +312,32 @@ const contrib = Array.from({ length: 7 * 24 }, (_, i) => {
     }
 
     {
+      slug === 'bpm-player' && (
+        <g>
+          <text class="t muted" x="18" y="28" font-size="7">SLOW → FAST</text>
+          <path class="s" d="M14 63.5 H226" stroke-width="1.6" />
+          <path class="f" d="M14 60 l5 3.5 l-5 3.5 z" />
+          {sortedSongs.map((s) =>
+            s.dragged ? (
+              <g transform="translate(6 0)">
+                <rect class="s" x="12" y={s.y - 6} width="214" height="12" stroke-dasharray="2 2" />
+                <rect class="h" x="18.5" y={s.y - 2.5} width="5" height="5" />
+                <line class="s faint" x1="32" y1={s.y} x2={r2(32 + s.w)} y2={s.y} stroke-width="2.4" />
+                <text class="t muted" x="222" y={s.y + 2.5} font-size="7" text-anchor="end">{s.bpm}</text>
+              </g>
+            ) : (
+              <g>
+                <rect class="f" x="18" y={s.y - 3} width="6" height="6" />
+                <line class="s" x1="32" y1={s.y} x2={r2(32 + s.w)} y2={s.y} stroke-width="2.4" />
+                <text class="t" x="222" y={s.y + 2.5} font-size="7" text-anchor="end">{s.bpm}</text>
+              </g>
+            ),
+          )}
+        </g>
+      )
+    }
+
+    {
       slug === 'voxeno' && (
         <g>
           {voiceIn.map((b) => <line class="s" x1={b.x} y1={r2(84 - b.h / 2)} x2={b.x} y2={r2(84 + b.h / 2)} />)}
@@ -321,7 +356,7 @@ const contrib = Array.from({ length: 7 * 24 }, (_, i) => {
     }
 
     {
-      !['cyclesync', 'surveymaster', 'agentswarm', 'llm-clustering-benchmark', 'speedcam', 'qaiz', 'bpm2', 'voxeno'].includes(slug) && (
+      !['cyclesync', 'surveymaster', 'agentswarm', 'llm-clustering-benchmark', 'speedcam', 'qaiz', 'bpm2', 'bpm-player', 'voxeno'].includes(slug) && (
         <g>
           {contrib.map((c) => (
             <rect class={`lv${c.level}`} x={c.x} y={c.y} width="6" height="6" />

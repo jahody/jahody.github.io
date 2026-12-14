@@ -12,6 +12,8 @@ export interface Project {
   status: 'live' | 'showcase';
   demo?: string;
   repo?: string;
+  /** A file to download, e.g. a packaged desktop app. */
+  download?: { url: string; label: string };
   /** Set when the work was published as a paper: shown as a badge and cited on the project page. */
   paper?: { title: string; venue: string };
   summary: string[];
@@ -163,7 +165,30 @@ export const projects: Project[] = [
       'Tracks that mix harmonically with the playing song light up, for DJ-style playlists.',
       'Beat detection runs in an AudioWorklet, so it keeps time in a background tab.',
     ],
-  },  {
+  },
+  {
+    slug: 'bpm-player',
+    title: 'BPM Player',
+    kind: 'side',
+    tagline: 'A YouTube Music desktop app built around BPM.',
+    category: 'Desktop app',
+    stats: ['BPM + KEY', 'MELODIC'],
+    tags: ['TypeScript', 'Electron', 'SolidJS', 'YouTube Music'],
+    status: 'showcase',
+    download: {
+      url: 'https://github.com/jahody/jahody.github.io/releases/download/bpm-player-v1.0/BPM-Player-windows-x64.zip',
+      label: 'Download for Windows',
+    },
+    summary: [
+      'A desktop YouTube Music player, built on Pear Desktop, that shows the tempo and key of every song. Any playlist, album or search can be sorted slow to fast, fast to slow, or into a melodic order in which each song goes well into the next. The order can be played as it is, fine-tuned by dragging, or saved back to the playlist on YouTube Music.',
+    ],
+    highlights: [
+      'Tempo from songbpm.com, or measured from a 30-second preview; keys in Camelot notation.',
+      'One click adds, removes or moves songs in your own YouTube Music playlists.',
+      'The standalone successor to the YouTube Music BPM extension, for Windows.',
+    ],
+  },
+  {
     slug: 'voxeno',
     title: 'voxeno',
     kind: 'side',

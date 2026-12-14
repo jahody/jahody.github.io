@@ -163,5 +163,23 @@ export const projects: Project[] = [
       'Tracks that mix harmonically with the playing song light up, for DJ-style playlists.',
       'Beat detection runs in an AudioWorklet, so it keeps time in a background tab.',
     ],
+  },  {
+    slug: 'voxeno',
+    title: 'voxeno',
+    kind: 'side',
+    tagline: 'Voice mode for Claude Code, on a home GPU.',
+    category: 'Voice interface',
+    stats: ['WHISPER', 'KOKORO'],
+    tags: ['Python', 'FastAPI', 'faster-whisper', 'Kokoro', 'Tailscale'],
+    status: 'showcase',
+    repo: 'https://github.com/jahody/voxeno',
+    summary: [
+      'Talk to Claude Code on a laptop while speech recognition and synthesis run on a desktop GPU at home instead of a paid cloud API. A small speech server speaks the OpenAI audio API, so VoiceMode works with it unchanged; the laptop reaches it over Tailscale.',
+    ],
+    highlights: [
+      'Starts in about 8 s when a voice turn needs it and frees the GPU after 15 idle minutes.',
+      'Whisper large-v3-turbo and Kokoro on an RTX 3060: about 0.35 s to transcribe, 0.15 s to start speaking.',
+      'Add-ons let you interrupt Claude by talking over it, and replies are spoken sentence by sentence.',
+    ],
   },
 ];

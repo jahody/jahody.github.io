@@ -46,6 +46,12 @@ const tracks = [
   { bpm: 122, key: '8B', harmonic: true },
 ].map((t, i) => ({ ...t, y: 128 + i * 11, w: 60 + rand(i + 9) * 50 }));
 
+// voxeno: speech goes from the laptop to the GPU and comes back as speech; the server sleeps
+// (dashed) until a voice turn wakes it, and falls asleep again after 15 idle minutes.
+const voiceIn = Array.from({ length: 13 }, (_, i) => ({ x: r2(22 + i * 4), h: r2(3 + Math.abs(Math.sin(i * 0.9)) * 14 + rand(i + 3) * 4) }));
+const voiceOut = Array.from({ length: 13 }, (_, i) => ({ x: r2(170 + i * 4), h: r2(3 + Math.abs(Math.sin(i * 0.7 + 1)) * 13 + rand(i + 31) * 4) }));
+const idleTicks = Array.from({ length: 15 }, (_, i) => ({ x: r2(66 + i * 7.7), on: i < 4 }));
+
 // SurveyMaster: taxonomy tree; dot stacks are papers per leaf, with one dead and one overloaded leaf.
 const l1 = [52, 120, 188];
 const leaves = l1.flatMap((x) => [x - 22, x, x + 22]);
@@ -297,7 +303,25 @@ const contrib = Array.from({ length: 7 * 24 }, (_, i) => {
     }
 
     {
-      !['cyclesync', 'surveymaster', 'agentswarm', 'llm-clustering-benchmark', 'speedcam', 'qaiz', 'bpm2'].includes(slug) && (
+      slug === 'voxeno' && (
+        <g>
+          {voiceIn.map((b) => <line class="s" x1={b.x} y1={r2(84 - b.h / 2)} x2={b.x} y2={r2(84 + b.h / 2)} />)}
+          <text class="t muted" x="46" y="112" font-size="7" text-anchor="middle">YOU</text>
+          <path class="s faint" d="M78 84 H100" stroke-dasharray="1 2.5" />
+          <rect class="s" x="104" y="62" width="32" height="44" />
+          <circle class="f blink" cx="120" cy="78" r="4" />
+          <text class="t muted" x="120" y="96" font-size="6.5" text-anchor="middle">GPU</text>
+          <path class="s faint" d="M140 84 H162" stroke-dasharray="1 2.5" />
+          {voiceOut.map((b) => <line class="s" x1={b.x} y1={r2(84 - b.h / 2)} x2={b.x} y2={r2(84 + b.h / 2)} />)}
+          <text class="t muted" x="194" y="112" font-size="7" text-anchor="middle">CLAUDE</text>
+          {idleTicks.map((t) => <rect class={t.on ? 'f' : 'h'} x={t.x} y="138" width="4" height="4" />)}
+          <text class="t muted" x="120" y="156" font-size="7" text-anchor="middle">SLEEPS AFTER 15 MIN</text>
+        </g>
+      )
+    }
+
+    {
+      !['cyclesync', 'surveymaster', 'agentswarm', 'llm-clustering-benchmark', 'speedcam', 'qaiz', 'bpm2', 'voxeno'].includes(slug) && (
         <g>
           {contrib.map((c) => (
             <rect class={`lv${c.level}`} x={c.x} y={c.y} width="6" height="6" />

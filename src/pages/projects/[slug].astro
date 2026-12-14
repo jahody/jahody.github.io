@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
-import VoxenoPipeline from '../../components/VoxenoPipeline.astro';
+import VoxenoDiagram from '../../components/VoxenoDiagram.astro';
 import { projects } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -53,7 +53,7 @@ const { project } = Astro.props;
     project.slug === 'voxeno' && (
       <>
         <h2>How it works</h2>
-        <VoxenoPipeline />
+        <VoxenoDiagram />
       </>
     )
   }

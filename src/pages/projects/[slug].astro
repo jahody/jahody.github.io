@@ -51,6 +51,12 @@ const { project } = Astro.props;
   {project.summary.map((s) => <p class="text">{s}</p>)}
 
   {
+    project.screenshot && (
+      <img class="shot" src={project.screenshot.src} alt={project.screenshot.alt} width={project.screenshot.width} height={project.screenshot.height} loading="lazy" />
+    )
+  }
+
+  {
     project.slug === 'voxeno' && (
       <>
         <h2>How it works</h2>
@@ -85,6 +91,7 @@ const { project } = Astro.props;
   .text, .bullets { max-width: 72ch; }
   .cite { margin: 20px 0 0; padding: 12px 16px; border: 1px dashed var(--dash); font-size: 0.95rem; max-width: 60ch; }
   .cite .mono { display: block; margin-bottom: 4px; color: var(--fg); font-size: 0.66rem; }
+  .shot { display: block; width: 100%; max-width: 900px; height: auto; margin: 28px 0 0; border: 1px solid var(--line); border-radius: 6px; }
   .actions { display: flex; gap: 10px; margin: 28px 0 0; flex-wrap: wrap; }
   .btn {
     padding: 8px 20px;

@@ -14,6 +14,8 @@ export interface Project {
   repo?: string;
   /** A file to download, e.g. a packaged desktop app. */
   download?: { url: string; label: string };
+  /** A screenshot of the app, shown under the summary (path under public/). */
+  screenshot?: { src: string; alt: string; width: number; height: number };
   /** Set when the work was published as a paper: shown as a badge and cited on the project page. */
   paper?: { title: string; venue: string };
   summary: string[];
@@ -178,6 +180,12 @@ export const projects: Project[] = [
     download: {
       url: 'https://github.com/jahody/jahody.github.io/releases/download/bpm-player-v1.0/BPM-Player-windows-x64.zip',
       label: 'Download for Windows',
+    },
+    screenshot: {
+      src: '/images/bpm-player.webp',
+      alt: 'BPM Player showing a playlist with the tempo and Camelot key of every song, sort buttons and the song now playing',
+      width: 1118,
+      height: 796,
     },
     summary: [
       'A desktop YouTube Music player, built on Pear Desktop, that shows the tempo and key of every song. Any playlist, album or search can be sorted slow to fast, fast to slow, or into a melodic order in which each song goes well into the next. The order can be played as it is, fine-tuned by dragging, or saved back to the playlist on YouTube Music.',

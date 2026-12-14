@@ -67,8 +67,8 @@ input[type="text"], input[type="password"], input[type="number"], select, textar
 
 /* ---------- top bar ---------- */
 
-/* Top bar and layout share the site's content column (1072px, 24px gutters; see main.wide in src/layouts/Base.astro). */
-#topbar, #layout { width: min(1072px, 100% - 48px); margin: 0 auto; }
+/* Top bar and layout share the site's content column (1280px, 24px gutters; see main.wide in src/layouts/Base.astro). */
+#topbar, #layout { width: min(1280px, 100% - 48px); margin: 0 auto; }
 
 #topbar {
   display: flex;

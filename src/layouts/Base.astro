@@ -59,6 +59,8 @@ const isCv = path.startsWith('/cv');
     --soft: #f7f7f8;
     --live: #1f9d55;
     --radius: 999px;
+    /* Content column width, shared by the header, main and the static apps in public/apps/ (they copy the number by hand). */
+    --page: 1280px;
     --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   }
   * { box-sizing: border-box; }
@@ -75,7 +77,7 @@ const isCv = path.startsWith('/cv');
   header.site { padding: 0 24px; background: var(--bg); position: sticky; top: 0; z-index: 10; }
   /* Same content width as main (and the static apps in public/apps/), so the rule under the header lines up with every page. */
   .bar {
-    max-width: 1072px;
+    max-width: var(--page);
     margin: 0 auto;
     border-bottom: 1px solid var(--line);
     height: 64px;
@@ -114,7 +116,7 @@ const isCv = path.startsWith('/cv');
   }
   .cta:hover { background: #2a2c31; }
 
-  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+  main { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 40px 24px 72px; }
 
   a { color: var(--fg); text-underline-offset: 3px; }
   h1 { font-size: 2.4rem; line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; margin: 0 0 16px; }

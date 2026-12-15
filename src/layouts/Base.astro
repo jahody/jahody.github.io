@@ -2,8 +2,10 @@
 interface Props {
   title: string;
   description?: string;
+  /** Let header and main fill wide screens (up to --page-wide); used by the home grid. Text pages keep --page. */
+  wide?: boolean;
 }
-const { title, description = 'Projects and tools by Adam Zlamal.' } = Astro.props;
+const { title, description = 'Projects and tools by Adam Zlamal.', wide = false } = Astro.props;
 const path = Astro.url.pathname;
 const isProjects = path === '/' || path.startsWith('/projects');
 const isCv = path.startsWith('/cv');
@@ -25,7 +27,7 @@ const isCv = path.startsWith('/cv');
     />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={{ wide }}>
     <header class="site">
       <div class="bar">
         <a class="brand" href="/">
@@ -61,6 +63,8 @@ const isCv = path.startsWith('/cv');
     --radius: 999px;
     /* Content column width, shared by the header, main and the static apps in public/apps/ (they copy the number by hand). */
     --page: 1280px;
+    /* Cap for wide pages (the home grid): wide screens get more columns, not bigger cards. */
+    --page-wide: 2200px;
     --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   }
   * { box-sizing: border-box; }
@@ -117,6 +121,8 @@ const isCv = path.startsWith('/cv');
   .cta:hover { background: #2a2c31; }
 
   main { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 40px 24px 72px; }
+  .wide .bar { max-width: var(--page-wide); }
+  .wide main { max-width: calc(var(--page-wide) + 48px); }
 
   a { color: var(--fg); text-underline-offset: 3px; }
   h1 { font-size: 2.4rem; line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; margin: 0 0 16px; }

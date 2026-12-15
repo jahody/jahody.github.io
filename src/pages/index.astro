@@ -4,7 +4,7 @@ import Figure from '../components/Figure.astro';
 import { projects, kinds } from '../data/projects';
 ---
 
-<Base title="Adam Zlamal — Projects">
+<Base title="Adam Zlamal — Projects" wide>
   <div id="projects">
     {
       kinds.map((k) => {
@@ -53,13 +53,14 @@ import { projects, kinds } from '../data/projects';
   .meta .mark { width: 6px; height: 6px; border-width: 1.2px; }
   .side .meta .mark { border-color: var(--muted); }
   .research .meta .mark { background: var(--muted); border-color: var(--muted); }
-  /* Outer frame on the grid, inner lines as cell shadows, so a short last row leaves a clean empty cell. */
+  /* Outer frame on the grid, inner lines as cell shadows, so a short last row leaves a clean empty cell.
+     Fluid columns: as many ~300px cards as fit, so 4 at 1280px, more on wider screens (main caps at --page-wide). */
   .grid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     border: 1px solid var(--line);
     overflow: hidden;
   }
@@ -83,14 +84,7 @@ import { projects, kinds } from '../data/projects';
   .arrow { align-self: flex-end; font-size: 0.95rem; line-height: 1.6; transition: transform 0.2s; }
   .card:hover .arrow { transform: translate(2px, -2px); }
 
-  @media (max-width: 1200px) {
-    .grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  @media (max-width: 960px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-  }
   @media (max-width: 600px) {
-    .grid { grid-template-columns: 1fr; }
     .card { padding: 16px 16px 22px; }
   }
 </style>

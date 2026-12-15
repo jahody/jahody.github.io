@@ -2,7 +2,7 @@
 interface Props {
   title: string;
   description?: string;
-  /** Let header and main fill wide screens (up to --page-wide); used by the home grid. Text pages keep --page. */
+  /** Let main fill wide screens (up to --page-wide); used by the home grid. Text pages keep --page. The header is wide on every page. */
   wide?: boolean;
 }
 const { title, description = 'Projects and tools by Adam Zlamal.', wide = false } = Astro.props;
@@ -61,9 +61,9 @@ const isCv = path.startsWith('/cv');
     --soft: #f7f7f8;
     --live: #1f9d55;
     --radius: 999px;
-    /* Content column width, shared by the header, main and the static apps in public/apps/ (they copy the number by hand). */
+    /* Content column width for main and the static apps in public/apps/ (they copy the number by hand). */
     --page: 1280px;
-    /* Cap for wide pages (the home grid): wide screens get more columns, not bigger cards. */
+    /* Header width on every page, and main on wide pages (the home grid: wide screens get more columns, not bigger cards). */
     --page-wide: 2200px;
     --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   }
@@ -79,9 +79,9 @@ const isCv = path.startsWith('/cv');
   }
 
   header.site { padding: 0 24px; background: var(--bg); position: sticky; top: 0; z-index: 10; }
-  /* Same content width as main (and the static apps in public/apps/), so the rule under the header lines up with every page. */
+  /* One header width on every page (and in the static apps in public/apps/), lined up with the home grid. */
   .bar {
-    max-width: var(--page);
+    max-width: var(--page-wide);
     margin: 0 auto;
     border-bottom: 1px solid var(--line);
     height: 64px;
@@ -121,7 +121,6 @@ const isCv = path.startsWith('/cv');
   .cta:hover { background: #2a2c31; }
 
   main { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 40px 24px 72px; }
-  .wide .bar { max-width: var(--page-wide); }
   .wide main { max-width: calc(var(--page-wide) + 48px); }
 
   a { color: var(--fg); text-underline-offset: 3px; }

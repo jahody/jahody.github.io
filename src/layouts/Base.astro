@@ -2,10 +2,12 @@
 interface Props {
   title: string;
   description?: string;
-  /** Let main fill wide screens (up to --page-wide); used by the home grid. Text pages keep --page. The header is wide on every page. */
+  /** Let main fill wide screens (up to --page-wide); used by the home grid. The header is wide on every page. */
   wide?: boolean;
+  /** Main at --page-app (1280px), for in-browser apps with side panels such as SurveyMaster. */
+  app?: boolean;
 }
-const { title, description = 'Projects and tools by Adam Zlamal.', wide = false } = Astro.props;
+const { title, description = 'Projects and tools by Adam Zlamal.', wide = false, app = false } = Astro.props;
 const path = Astro.url.pathname;
 const isProjects = path === '/' || path.startsWith('/projects');
 const isCv = path.startsWith('/cv');
@@ -27,7 +29,7 @@ const isCv = path.startsWith('/cv');
     />
     <title>{title}</title>
   </head>
-  <body class:list={{ wide }}>
+  <body class:list={{ wide, app }}>
     <header class="site">
       <div class="bar">
         <a class="brand" href="/">
@@ -61,8 +63,10 @@ const isCv = path.startsWith('/cv');
     --soft: #f7f7f8;
     --live: #1f9d55;
     --radius: 999px;
-    /* Content column width for main and the static apps in public/apps/ (they copy the number by hand). */
-    --page: 1280px;
+    /* Main column for text pages (project pages, CV): text is capped at 72ch anyway, and figures are drawn for ~1000px. */
+    --page: 1072px;
+    /* Main column for in-browser apps (SurveyMaster, and the static apps in public/apps/, which copy the number by hand). */
+    --page-app: 1280px;
     /* Header width on every page, and main on wide pages (the home grid: wide screens get more columns, not bigger cards). */
     --page-wide: 2200px;
     --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -121,6 +125,7 @@ const isCv = path.startsWith('/cv');
   .cta:hover { background: #2a2c31; }
 
   main { max-width: calc(var(--page) + 48px); margin: 0 auto; padding: 40px 24px 72px; }
+  .app main { max-width: calc(var(--page-app) + 48px); }
   .wide main { max-width: calc(var(--page-wide) + 48px); }
 
   a { color: var(--fg); text-underline-offset: 3px; }
